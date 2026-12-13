@@ -16467,3 +16467,4 @@ Sun Dec 13 18:05:51 UTC 2026 -> Add data lock for memory-with-origins-sanitizer 
 Sun Dec 13 18:05:54 UTC 2026 -> Add memory-with-origins-sanitizer all build status data in DB
 Sun Dec 13 18:07:18 UTC 2026 -> Add data lock for thread-sanitizer all build status data to be written
 Sun Dec 13 18:07:20 UTC 2026 -> Add thread-sanitizer all build status data in DB
+Sun Dec 13 18:08:46 UTC 2026 -> Add data lock for linux-kernel aarch64 build status data to be written
