@@ -1,0 +1,15 @@
+#---EhFrameHdrDiscard.test------------------------ Executable -----------------#
+#BEGIN_COMMENT
+# Discarding .eh_frame_hdr in a linker script while keeping .eh_frame must not
+# crash the link; the header and PT_GNU_EH_FRAME are omitted.
+#END_COMMENT
+#START_TEST
+RUN: %clang %clangopts -c %p/Inputs/1.c -o %t1.o -fasynchronous-unwind-tables
+RUN: %link %linkopts --eh-frame-hdr -e foo -T %p/Inputs/script.t %t1.o -o %t2.out 2>&1
+RUN: %readelf -S -l -W %t2.out | %filecheck %s
+
+#CHECK-NOT: .eh_frame_hdr
+#CHECK: .eh_frame
+#CHECK-NOT: .eh_frame_hdr
+#CHECK-NOT: GNU_EH_FRAME
+#END_TEST

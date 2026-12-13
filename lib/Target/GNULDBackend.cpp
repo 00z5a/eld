@@ -1099,7 +1099,10 @@ void GNULDBackend::createEhFrameFillerAndHdrFragment() {
     m_pEhFrameFillerSection->addFragmentAndUpdateSize(ehFrameFillerFragment);
   }
 
-  if (!m_pEhFrameHdrFragment && m_pEhFrameHdrSection) {
+  // A linker script may discard .eh_frame_hdr, in which case there is no header
+  // to create or emit.
+  if (!m_pEhFrameHdrFragment && m_pEhFrameHdrSection &&
+      !m_pEhFrameHdrSection->isIgnore() && !m_pEhFrameHdrSection->isDiscard()) {
     if (m_Module.getPrinter()->isVerbose())
       config().raise(Diag::verbose_ehframe_log) << "Creating EhFrame Hdr";
     m_pEhFrameHdrFragment = make<EhFrameHdrFragment>(
